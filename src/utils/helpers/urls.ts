@@ -66,3 +66,8 @@ export function sanitizeNextPath(p: string | null | undefined): string {
   } catch {}
   return p;
 }
+
+export function isActive(href: string, pathname: string) {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(href + '/');
+}

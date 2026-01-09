@@ -30,7 +30,8 @@
       "@/components/*": ["components/*"],
       "@/server/*": ["server/*"],
       "@/styles/*": ["styles/*"],
-      "@/contexts/*": ["contexts/*"]
+      "@/contexts/*": ["contexts/*"],
+      "@/shadcn/*": ["shadcn/*"]
     }
   },
   "include": [
