@@ -31,7 +31,8 @@
       "@/server/*": ["server/*"],
       "@/styles/*": ["styles/*"],
       "@/contexts/*": ["contexts/*"],
-      "@/shadcn/*": ["shadcn/*"]
+      "@/shadcn/*": ["shadcn/*"],
+      "@/errors/*": ["utils/errors/*"]
     }
   },
   "include": [

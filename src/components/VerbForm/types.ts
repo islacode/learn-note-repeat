@@ -78,3 +78,34 @@ export interface OutputTextObject {
 }
 
 export type VerbAgentWorkflowResult = VerbAgentOutput | OutputTextObject | string;
+
+type Sense = VerbAgentOutput['language_outputs'][0]['senses'][0];
+
+export interface TranslationForSave {
+  id: string;
+  translationLanguage: VerbAgentOutput['language_outputs'][0]['language'];
+  meanings: Sense['values'];
+  sentenceInTargetLanguage: Sense['examples'][0]['target'];
+  sentenceTranslated: Sense['examples'][0]['translation'];
+  senseId: Sense['sense_id'];
+  targetLanguage: VerbAgentInput['target_language'];
+}
+
+export interface VerbTranslationsDBSchema {
+  id: TranslationForSave['id'];
+  verb_id: string;
+  translation_language: TranslationForSave['translationLanguage'];
+  translation: string;
+}
+
+export interface VerbExamplesDbSchema {
+  translation_id: string;
+  example_in_target_language: TranslationForSave['sentenceInTargetLanguage'];
+  translated_example: TranslationForSave['sentenceTranslated'];
+  translation_language: TranslationForSave['translationLanguage'];
+}
+
+export interface FormAddVerbStructure {
+  infinitive: string;
+  targetLanguage: string;
+}

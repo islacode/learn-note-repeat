@@ -11,11 +11,46 @@ import {
   CardContent,
   CardFooter,
 } from '@/shadcn/components/ui/card';
-import { useAddVerb, useVerbAgent } from '@/components/VerbForm/hooks';
+import { useAddVerb, useUpdateVerb, useVerbAgent } from '@/components/VerbForm/hooks';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function VerbForm() {
-  const {} = useVerbAgent();
-  const { error, success, isPending, handleSubmit } = useAddVerb();
+  const router = useRouter();
+  const { run, data: agentData, isAgentWorking, error: agentError } = useVerbAgent();
+  const {
+    error: addVerbError,
+    success,
+    isAddingVerbPending,
+    handleSubmit,
+    verbId,
+    verb,
+  } = useAddVerb(run);
+  const {
+    error: insertError,
+    isInsertPending,
+    insertsDone,
+    setInsertsDone,
+  } = useUpdateVerb(verbId, agentData);
+
+  const noActionIsRunning = !isAgentWorking && !isAddingVerbPending && !isInsertPending;
+  const noErrors = !agentError && !addVerbError && !insertError;
+
+  console.log(
+    'insertsDone',
+    insertsDone,
+    'noActionIsRunning',
+    noActionIsRunning,
+    'noErrors',
+    noErrors,
+  );
+
+  useEffect(() => {
+    if (insertsDone && noActionIsRunning && noErrors) {
+      setInsertsDone(false);
+      router.push(`/notes/verbs/${verb}`);
+    }
+  }, [insertsDone, noActionIsRunning, noErrors, router, setInsertsDone, verb]);
 
   return (
     <Card className="card max-w-md">
@@ -64,13 +99,13 @@ export default function VerbForm() {
             />
           </div>
 
-          {error && <p className="text-sm text-(--accent-strong)">{error}</p>}
+          {addVerbError && <p className="text-sm text-(--accent-strong)">{addVerbError}</p>}
           {success && <p className="text-sm text-(--primary-strong)">Saved.</p>}
         </CardContent>
 
         <CardFooter className="pt-2">
-          <Button type="submit" disabled={isPending} className="btn">
-            {isPending ? 'Saving…' : 'Add verb'}
+          <Button type="submit" disabled={isAddingVerbPending} className="btn">
+            {isAddingVerbPending ? 'Saving…' : 'Add verb'}
           </Button>
         </CardFooter>
       </form>

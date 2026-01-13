@@ -4,9 +4,9 @@ import { collectIpHeaderValues, appendIpToS3 } from '@/helpers/ip-log';
 export const runtime = 'nodejs';
 
 export default async function HomePage() {
-  const h = await headers();
-  const { primaryIp, allSources } = collectIpHeaderValues(h);
-  await appendIpToS3(`${primaryIp} | ${allSources}`);
+  // const h = await headers();
+  // const { primaryIp, allSources } = collectIpHeaderValues(h);
+  // await appendIpToS3(`${primaryIp} | ${allSources}`);
 
   return (
     <section className="grid grid-cols-1 gap-4 md:grid-cols-2" aria-label="Articles">
